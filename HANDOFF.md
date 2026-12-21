@@ -1,7 +1,7 @@
 # HANDOFF — ABDRMT32 (2026-12-21)
 
 ## Estado actual
-- **Versión:** `0.1.0` — publicado en `https://github.com/ajabadia/ABDRMT32.git` (`main`).
+- **Versión:** `0.1.1` — auditoría cerrada (`applyPendingProgramChangeLocked()` en `renderBlock()`, RT lock-free `uiCmdQueue_`, `Compare A/B` i18n, portada `_covers/Roland_CM32L.webp`, `8/8` Vitest + `18/18` `DrySmoke`) en `https://github.com/ajabadia/ABDRMT32.git` (`main`).
 - **Nativo (`build-dry/Release/`):** `ABDRMT32.exe` (9.91 MB con `.abd-boot-splash` embebido), `ABDRMT32.vst3`, `ABDRMT32.clap`, `ABDRMT32.dll`, `ABDRMT32_DrySmoke.exe` (`18/18 PASS`, `vst3 audit` `valid: true, deterministic: true, maxAbsDiff: 0.0`).
 - **WASM (`WebUI/src/wasm/` & `WebUI/dist/wasm/`):** `abdrmt32_dsp.wasm` + `mt32Worklet.js` operativos en navegador (`localhost:5360`).
 - **Calibración espectral vs `munt` CM-32L v1.02:** mediana DRY `+0.06 dB`, mediana `spCorr = 0.9979`, mediana WET `+0.68 dB`.

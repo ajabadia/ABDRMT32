@@ -41,7 +41,7 @@ export async function mountStandaloneMt32(rootEl, options = {}) {
 
   const displayBus = createDisplayStateBus({ idleTitle: bridge.getPresetName?.() || 'AcouPiano1' });
   const compareCtrl = createMt32CompareController(bridge, displayBus);
-  let panel = null; let shell = null; let kbd = null; let topLcd = null; let compareBtn = null;
+  let panel = null; let shell = null; let kbd = null; let topLcd = null; let compareBtn = null; let hardwareReady = false;
   const blockDrawer = createMt32BlockDrawer(bridge, () => locale, () => panel?.syncFromBridge());
   const toolsModals = createMt32ToolsController(bridge, () => locale);
   const fxRack = createMt32FxRackController(bridge, () => locale);
@@ -58,7 +58,7 @@ export async function mountStandaloneMt32(rootEl, options = {}) {
     onInitAudio: () => { void bridge.initAudio(); }, onOpenAudioMidi: () => { void settings.open(); },
     onRouteMode: (mode) => { bridge.setRouteMode(mode); hud.setRouteMode(mode); },
     onScanHardware: () => {
-      void openHardwareMidiModal({ contracts: [rolandMt32Contract], locale, onStatusChange: (st) => { hud.setHardwareStatus({ connected: Boolean(st?.connected), portName: st?.deviceName || '' }); shell?.navBar?.setMenus?.(buildMt32NavMenus({ bulkEnabled: Boolean(st?.connected) })); } });
+      void openHardwareMidiModal({ contracts: [rolandMt32Contract], locale, onStatusChange: (st) => { hardwareReady = Boolean(st?.connected); hud.setHardwareStatus({ connected: hardwareReady, portName: st?.deviceName || '' }); shell?.navBar?.setMenus?.(buildMt32NavMenus({ bulkEnabled: hardwareReady })); } });
       void hwDiscovery.scan();
     },
     onToggleTheme: () => applyThemeFamilyAndPolarity(activeFamily, polarity === 'dark' ? 'light' : 'dark'),
@@ -82,8 +82,9 @@ export async function mountStandaloneMt32(rootEl, options = {}) {
   function setLocaleAll(nextLoc) {
     locale = initI18n(nextLoc);
     hud.setLocale(locale); panel?.setLocale(locale); topLcd?.setLocale(locale); blockDrawer.setLocale(locale); kbd?.setLocale?.(locale); toolsModals.setLocale?.(locale); fxRack.setLocale?.(locale);
+    if (compareBtn) compareBtn.textContent = t('navbar.compare');
     if (shell?.navBar) {
-      shell.navBar.setLocale(locale); shell.navBar.setMenus(buildMt32NavMenus());
+      shell.navBar.setLocale(locale); shell.navBar.setMenus(buildMt32NavMenus({ bulkEnabled: hardwareReady }));
       shell.navBar.setActiveValues?.({ ...(shell.navBar.options.activeValues || {}), setThemeFamily: activeFamily, switchLocale: locale });
     }
   }
@@ -120,7 +121,7 @@ export async function mountStandaloneMt32(rootEl, options = {}) {
   });
   compareBtn = document.createElement('button');
   compareBtn.type = 'button'; compareBtn.className = 'abd-engine-btn'; compareBtn.dataset.el = 'compare-btn';
-  compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = 'Compare';
+  compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = t('navbar.compare');
   compareBtn.addEventListener('click', () => compareCtrl.toggle(compareBtn));
   topLcd?.mountTelemetry({ gateEl: panel?.gatePill?.pillEl, compareBtn });
   const te = panel?.el?.querySelector('[role="tablist"]');
@@ -131,7 +132,7 @@ export async function mountStandaloneMt32(rootEl, options = {}) {
   fxRack.mount(fxHost);
   const unsubFx = bridge.onStateChange?.(() => fxRack.sync());
   kbd = mountStandaloneKeyboard(shell.keyboardEl, bridge, { locale, onNoteInput: (n, on) => toolsModals.handleKeyboardNote?.(n, on) });
-  const cleanupSubscriptions = bindMt32StandaloneSubscriptions({ bridge, hud, topLcd, getPanel: () => panel, blockDrawer, hwDiscovery, onHardwareChange: (ok) => shell?.navBar?.setMenus?.(buildMt32NavMenus({ bulkEnabled: ok })) });
+  const cleanupSubscriptions = bindMt32StandaloneSubscriptions({ bridge, hud, topLcd, getPanel: () => panel, blockDrawer, hwDiscovery, onHardwareChange: (ok) => { hardwareReady = Boolean(ok); shell?.navBar?.setMenus?.(buildMt32NavMenus({ bulkEnabled: hardwareReady })); } });
   shell.registerCleanup(() => {
     unsubFx?.(); cleanupDrop(); cleanupSubscriptions(); topLcd?.destroy?.(); notices.destroy(); blockDrawer.destroy(); toolsModals.destroy(); fxRack.destroy(); tools.destroy();
     hwDiscovery.destroy(); patchHistory?.destroy(); settings.destroy(); panel?.destroy?.(); kbd?.destroy?.(); hud.destroy(); themeMgr.destroy(); displayBus.destroy();

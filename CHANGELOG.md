@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes de este proyecto se documentan aquí siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y SemVer.
 
+## [0.1.1] - 2026-12-21
+### Fixed
+- **RT-Safety, Program Change y WebUI**: cola lock-free `uiCmdQueue_` + `try_to_lock` en `Mt32PluginAudio.cpp`, llamada a `applyPendingProgramChangeLocked()` en `renderBlock()`, conservación de `bulkEnabled` en `setLocaleAll()`, localización de `Compare A/B`, portada `_covers/Roland_CM32L.webp` y verificación completa (`8/8` Vitest + `build.bat` + `18/18` `DrySmoke`).
+
 ## [0.1.0] - 2026-12-21
 ### Added
 - **Fase 0 (Motor + PluginWrapper 0 % JUCE):** adaptador C++20 `Abdrmt32PluginEngine`, 180 parámetros LA32 (`ParameterRegistry.gen.h` + `parameters_schema.json`), 191 timbres de fábrica (`Mt32FactoryPresets.gen.h`), `Roland_CM32L_V102.abdbank` (256 PCMs con portada WebP optimizada), targets `CLAP`, `VST3`, `VST2`, `Standalone` y `ABDRMT32_DrySmoke` (`18/18 PASS`).

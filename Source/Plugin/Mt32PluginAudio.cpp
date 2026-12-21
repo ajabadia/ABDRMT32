@@ -16,32 +16,48 @@ void Abdrmt32PluginEngine::applyPendingProgramChangeLocked() noexcept
 
 void Abdrmt32PluginEngine::noteOn(int midiNote, float velocity01, float accent01) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().noteOn(std::clamp(midiNote, 0, 127), std::clamp(velocity01, 0.0f, 1.0f), accent01);
+    const int n = std::clamp(midiNote, 0, 127);
+    const float v = std::clamp(velocity01, 0.0f, 1.0f);
+    if (!uiCmdQueue_.push(UiCommand{ 0, v, false, n }))
+    {
+        std::unique_lock<std::mutex> lk(engineMutex_, std::try_to_lock);
+        if (lk.owns_lock()) standaloneEngine_.engine().noteOn(n, v, accent01);
+    }
 }
 
 void Abdrmt32PluginEngine::noteOff(int midiNote) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().noteOff(std::clamp(midiNote, 0, 127));
+    const int n = std::clamp(midiNote, 0, 127);
+    if (!uiCmdQueue_.push(UiCommand{ 1, 0.0f, false, n }))
+    {
+        std::unique_lock<std::mutex> lk(engineMutex_, std::try_to_lock);
+        if (lk.owns_lock()) standaloneEngine_.engine().noteOff(n);
+    }
 }
 
 void Abdrmt32PluginEngine::allNotesOff() noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().allNotesOff();
+    if (!uiCmdQueue_.push(UiCommand{ 2, 0.0f, false, 60 }))
+    {
+        std::unique_lock<std::mutex> lk(engineMutex_, std::try_to_lock);
+        if (lk.owns_lock()) standaloneEngine_.engine().allNotesOff();
+    }
 }
 
 void Abdrmt32PluginEngine::setSustainPedal(bool down) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().setSustainPedal(down);
+    if (!uiCmdQueue_.push(UiCommand{ 5, 0.0f, down, 60 }))
+    {
+        std::unique_lock<std::mutex> lk(engineMutex_, std::try_to_lock);
+        if (lk.owns_lock()) standaloneEngine_.engine().setSustainPedal(down);
+    }
 }
 
 void Abdrmt32PluginEngine::handleRawMidi(const std::uint8_t* data, std::size_t size) noexcept
 {
     if (!data || size == 0) return;
-    std::lock_guard<std::mutex> lk(engineMutex_);
+    std::unique_lock<std::mutex> lk(engineMutex_, std::try_to_lock);
+    if (!lk.owns_lock()) return;
     auto& eng = standaloneEngine_.engine();
 
     if (size >= 6 && data[0] == 0xF0u && data[1] == 0x41u && data[3] == 0x16u)
@@ -110,6 +126,7 @@ bool Abdrmt32PluginEngine::renderBlock(float* outL, float* outR, int numSamples)
         return false;
     }
 
+    applyPendingProgramChangeLocked();
     auto& eng = standaloneEngine_.engine();
     UiCommand cmd {};
     while (uiCmdQueue_.pop(cmd))

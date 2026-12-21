@@ -45,6 +45,14 @@ export function createMt32MenuActionHandler(ctx) {
       void openHardwareMidiModal({ contracts: [rolandMt32Contract], locale: getLocale() });
       void hwDiscovery.scan();
     }
+    else if (action === 'sendBulkDump') {
+      bridge.sendMt32TimbreDumpSysEx?.();
+      void openHardwareMidiModal({ contracts: [rolandMt32Contract], locale: getLocale() });
+    }
+    else if (action === 'fetchBulkDump') {
+      hwDiscovery.requestTimbreDump?.();
+      void openHardwareMidiModal({ contracts: [rolandMt32Contract], locale: getLocale() });
+    }
     else if (action === 'sendMt32Dt1') { bridge.sendMt32TimbreDumpSysEx?.(); tools.openSysExInspector(); }
     else if (action === 'requestMt32Rq1') { hwDiscovery.requestTimbreDump?.(); tools.openSysExInspector(); }
     else if (action === 'diagnosticProbe') tools.openDiagnosticProbe();

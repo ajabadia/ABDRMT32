@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cm32l_preset_a",
+    "name": "CM-32L Preset Bank A",
+    "filename": "CM32L_Preset_A.syx",
+    "author": "Roland CM-32L v1.02",
+    "count": 64,
+    "description": "64 timbres internos Bank A extraidos de cm32l_ctrl_1_02.rom (AcouPiano1, AcouPiano2, AcouPiano3, ElecPiano1...)"
+  },
+  {
+    "id": "cm32l_preset_b",
+    "name": "CM-32L Preset Bank B",
+    "filename": "CM32L_Preset_B.syx",
+    "author": "Roland CM-32L v1.02",
+    "count": 64,
+    "description": "64 timbres internos Bank B extraidos de cm32l_ctrl_1_02.rom (Acou Bass1, Acou Bass2, Elec Bass1, Elec Bass2...)"
+  },
+  {
+    "id": "cm32l_rhythm_sfx",
+    "name": "CM-32L Rhythm & 33 SFX",
+    "filename": "CM32L_Rhythm_SFX.syx",
+    "author": "Roland CM-32L v1.02",
+    "count": 63,
+    "description": "30 baterias LA + 33 efectos de sonido CM-32L (Laughing, Pistol, Starship, Thunder...) (Acou BD, Acou SD, Acou HiTom, AcouMidTom...)"
+  },
+  {
+    "id": "krondor_mt32",
+    "name": "Betrayal at Krondor (Sierra MT-32)",
+    "filename": "Krondor_Soundtrack.syx",
+    "author": "Sierra / Dynamix",
+    "count": 59,
+    "description": "Timbres LA32 personalizados extraidos de SX.OVL (CS RHODES, CS HARPSI, CS AGOGO, CS BRIGHTN...)"
+  },
+  {
+    "id": "lasynth_mt32",
+    "name": "LA-Synth MT-32 Collection",
+    "filename": "LASynth_MT32.syx",
+    "author": "LA-Synth Archive",
+    "count": 8,
+    "description": "Timbres MT-32 extraidos de LASYNTH/MT32BANK.SYX (Slap Bass1, Str Sect 1, Brs Sect 1, Sax 1...)"
+  }
+]

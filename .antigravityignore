@@ -1,0 +1,9 @@
+build/
+build-*/
+build_*/
+wasm/build_wasm/
+WebUI/dist/
+dist/
+node_modules/
+*.wav
+*.log

@@ -1,0 +1,29 @@
+{
+  "name": "abdrmt32",
+  "version": "0.1.0",
+  "description": "ABDRMT32 — Roland MT-32 / CM-32L / LAPC-I Linear Arithmetic Synthesizer (ABDShared::LinearArithmetic)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajabadia/ABDRMT32.git"
+  },
+  "author": "ajabadia",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@abdsynths/bank-manager-workspace": "workspace:*",
+    "@abdsynths/midi-keyb": "workspace:*",
+    "@abdsynths/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3",
+    "vite": "^5.4.0",
+    "vitest": "^1.6.1"
+  }
+}

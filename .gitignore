@@ -1,0 +1,16 @@
+build/
+build-*/
+build_*/
+wasm/build_wasm/
+WebUI/dist/
+dist/
+node_modules/
+.vscode/
+.idea/
+*.user
+*.suo
+*.log
+*.tmp
+*.wav
+.DS_Store
+Thumbs.db

@@ -1,10 +1,12 @@
 import { PARAMETERS_SPEC } from '../contracts/registry.gen.js';
+import { toEngineKey } from './mt32ParamKeys.js';
 
 const PARAM_INDEX_MAP = new Map();
 for (const p of PARAMETERS_SPEC.parameters) {
   PARAM_INDEX_MAP.set(p.id, p.index);
   if (p.id.startsWith('u_') || p.id.startsWith('l_')) {
     PARAM_INDEX_MAP.set(p.id.replace(/_/g, '.'), p.index);
+    PARAM_INDEX_MAP.set(toEngineKey(p.id), p.index);
   }
 }
 

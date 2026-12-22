@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 echo =======================================================
-echo   ABDRMT32 (Roland MT-32 / CM-32L) - Build Pipeline
+echo     ABDRMT32 (Roland MT-32 / CM-32L LA) - Standalone Build Pipeline
 echo =======================================================
 
 cd /d "%~dp0"
@@ -32,24 +32,42 @@ if %ERRORLEVEL% neq 0 (
     goto error_exit
 )
 
-REM [1/4] Compile WebAssembly DSP module and deploy to WebUI
+REM [1/5] Verify Parameter Registry codegen sync
+if exist "Source\State\parameters_schema.json" (
+    echo [1/5] Checking Parameter Registry codegen sync...
+    node "..\ABDShared\Scripts\registry\cli.mjs" --input Source\State\parameters_schema.json --cpp Source\Generated\ParameterRegistry.gen.h --js WebUI\src\contracts\registry.gen.js --namespace ABDRMT32::Registry --check
+    if !ERRORLEVEL! neq 0 goto error_exit
+)
+
+REM [2/5] Configure & build C++20 Headless Smoke Test
+if exist "CMakeLists.txt" (
+    echo [2/5] Configuring ^& building C++20 Headless Tests...
+    cmake -B build_headless -S .
+    if !ERRORLEVEL! neq 0 goto error_exit
+    cmake --build build_headless --config Release --parallel
+    if !ERRORLEVEL! neq 0 goto error_exit
+    ctest --test-dir build_headless -C Release --output-on-failure
+    if !ERRORLEVEL! neq 0 goto error_exit
+)
+
+REM [3/5] Compile WebAssembly DSP module and deploy to WebUI
 if defined SKIP_WASM (
-    echo [1/4] WASM skipped ^(SKIP_WASM=1^).
+    echo [3/5] WASM skipped ^(SKIP_WASM=1^).
 ) else if exist "wasm\build_wasm.bat" (
-    echo [1/4] Compiling WebAssembly ^(WASM^) and deploying to WebUI...
+    echo [3/5] Compiling WebAssembly ^(WASM^) and deploying to WebUI...
     pushd wasm
     call build_wasm.bat
     set WASM_ERR=!ERRORLEVEL!
     popd
     if !WASM_ERR! neq 0 goto error_exit
 ) else (
-    echo [1/4] wasm\build_wasm.bat not found.
+    echo [3/5] wasm\build_wasm.bat not found.
     goto error_exit
 )
 
-REM [2/4] Build offline WebUI bundle (WebUI\dist)
+REM [4/5] Build offline WebUI bundle (WebUI\dist)
 if defined SKIP_WEBUI (
-    echo [2/4] WebUI build skipped ^(SKIP_WEBUI=1^).
+    echo [4/5] WebUI build skipped ^(SKIP_WEBUI=1^).
 ) else (
     set "VITE_BIN="
     if exist "node_modules\.bin\vite.cmd" set "VITE_BIN=node_modules\.bin\vite.cmd"
@@ -58,7 +76,7 @@ if defined SKIP_WEBUI (
         echo [ERROR] vite.cmd not found. Run 'pnpm install' in D:\desarrollos\ABDSynths.
         goto error_exit
     )
-    echo [2/4] Building WebUI bundle ^(WebUI\dist^)...
+    echo [4/5] Building WebUI bundle ^(WebUI\dist^)...
     call "!VITE_BIN!" build
     if !ERRORLEVEL! neq 0 goto error_exit
     if exist "..\ABDShared\Scripts\webui\build_webui.mjs" (
@@ -67,8 +85,8 @@ if defined SKIP_WEBUI (
     )
 )
 
-REM [3/4] Build native PluginWrapper targets (CLAP / VST3 / VST2 / Standalone)
-echo [3/4] Building native PluginWrapper targets ^(CLAP / VST3 / VST2 / Standalone^)...
+REM [5/5] Build native PluginWrapper targets (CLAP / VST3 / VST2 / Standalone)
+echo [5/5] Building native PluginWrapper targets ^(CLAP / VST3 / VST2 / Standalone^)...
 taskkill /F /IM ABDRMT32.exe >nul 2>nul
 if not exist "build-dry\CMakeCache.txt" (
     cmake -S dry -B build-dry -G "Visual Studio 18 2026" -A x64 -DABD_AUTO_BUILD_WEBUI=OFF
@@ -78,10 +96,7 @@ if not exist "build-dry\CMakeCache.txt" (
 if !ERRORLEVEL! neq 0 goto error_exit
 cmake --build build-dry --config Release --target ABDRMT32_CLAP ABDRMT32_VST3 ABDRMT32_VST2 ABDRMT32_Standalone ABDRMT32_DrySmoke --parallel
 if !ERRORLEVEL! neq 0 goto error_exit
-
-REM [4/4] Run Smoke Test & verify embedded WebUI bundle
-echo [4/4] Running ABDRMT32_DrySmoke and verifying embedded WebUI...
-build-dry\Release\ABDRMT32_DrySmoke.exe
+ctest --test-dir build-dry -C Release --output-on-failure
 if !ERRORLEVEL! neq 0 goto error_exit
 
 if exist "..\ABDShared\Scripts\webui\verify_embedded_bundle.mjs" if exist "build-dry\Release\ABDRMT32.exe" (

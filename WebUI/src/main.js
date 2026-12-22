@@ -65,7 +65,7 @@ export async function mountStandaloneMt32(rootEl, options = {}) {
     onToggleLocale: () => setLocaleAll(locale === 'es' ? 'en' : 'es'),
   });
   patchHistory = createMt32PatchHistory(bridge, {
-    onRestored: () => { panel?.syncFromBridge(); topLcd?.sync(); blockDrawer.sync(); },
+    onRestored: () => { panel?.syncFromBridge(); topLcd?.sync(); toolsModals.startMidiLearn?.(); blockDrawer.sync(); },
     onStatus: (st) => hud.setHistoryStatus(st),
   });
 
@@ -116,7 +116,7 @@ export async function mountStandaloneMt32(rootEl, options = {}) {
   const cleanupDrop = attachMt32FileDrop(shell.bodyEl, bridge, notices);
   panel = createLa50EnginePanel(shell.bodyEl, bridge, {
     engineTypeId: 'cm32_synth', unitId: MT32_STANDALONE_UNIT_ID, brand: BRAND, locale,
-    showHeaderBar: false, showPresetsTab: false, externalTelemetry: true, displayBus,
+    showHeaderBar: false, showTabBar: false, externalTelemetry: true, displayBus,
     onOpenDrawer: (spec, api, inst) => blockDrawer.openBlock(spec, api, inst),
   });
   compareBtn = document.createElement('button');

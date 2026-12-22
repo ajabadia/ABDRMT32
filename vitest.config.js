@@ -13,6 +13,6 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['Tests/**/*.test.js'],
+    include: ['WebUI/src/**/*.test.js', 'Tests/**/*.test.js'],
   },
 });

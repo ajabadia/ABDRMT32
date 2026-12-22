@@ -1,8 +1,7 @@
 // AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.
 export const PARAMETERS_SPEC = {
-  "schemaVersion": "1.0.0",
   "synth": "ABDRMT32",
-  "totalParameters": 180,
+  "version": "1.0.0",
   "parameters": [
     {
       "index": 0,
@@ -16,7 +15,14 @@ export const PARAMETERS_SPEC = {
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "MT-32 Old",
+        "MT-32 New",
+        "CM-32L / LAPC-I",
+        "D-110"
+      ],
+      "sysexOffset": 0
     },
     {
       "index": 1,
@@ -30,7 +36,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 1
     },
     {
       "index": 2,
@@ -44,7 +51,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 2
     },
     {
       "index": 3,
@@ -58,7 +66,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 3
     },
     {
       "index": 4,
@@ -72,7 +81,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 4
     },
     {
       "index": 5,
@@ -86,7 +96,14 @@ export const PARAMETERS_SPEC = {
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Room",
+        "Hall",
+        "Plate",
+        "Tap Delay"
+      ],
+      "sysexOffset": 5
     },
     {
       "index": 6,
@@ -100,7 +117,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": 91,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 6
     },
     {
       "index": 7,
@@ -114,7 +132,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": 7,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 7
     },
     {
       "index": 8,
@@ -128,7 +147,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 8
     },
     {
       "index": 9,
@@ -142,7 +162,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": 5,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 9
     },
     {
       "index": 10,
@@ -156,7 +177,8 @@ export const PARAMETERS_SPEC = {
       "type": "boolean",
       "cc": 65,
       "valueType": 3,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 10
     },
     {
       "index": 11,
@@ -170,7 +192,13 @@ export const PARAMETERS_SPEC = {
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Whole",
+        "Dual",
+        "Split"
+      ],
+      "sysexOffset": 11
     },
     {
       "index": 12,
@@ -184,7 +212,8 @@ export const PARAMETERS_SPEC = {
       "type": "boolean",
       "cc": -1,
       "valueType": 3,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 12
     },
     {
       "index": 13,
@@ -198,7 +227,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 13
     },
     {
       "index": 14,
@@ -212,7 +242,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 14
     },
     {
       "index": 15,
@@ -226,7 +257,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 15
     },
     {
       "index": 16,
@@ -240,7 +272,12 @@ export const PARAMETERS_SPEC = {
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ],
+      "sysexOffset": 16
     },
     {
       "index": 17,
@@ -254,7 +291,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 17
     },
     {
       "index": 18,
@@ -268,7 +306,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 18
     },
     {
       "index": 19,
@@ -282,11 +321,12 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 19
     },
     {
       "index": 20,
-      "id": "u_p1_mt32PenvDepth",
+      "id": "u_p1_penvDepth",
       "name": "P1 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -296,26 +336,28 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 20
     },
     {
       "index": 21,
-      "id": "u_p1_mt32PenvVelo",
-      "name": "P1 P-Env Velo",
+      "id": "u_pitchEnv_veloMode",
+      "name": "Upper P-Env Velo Mode",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
+      "max": 3,
       "default": 0,
       "def": 0,
-      "type": "continuous",
+      "type": "integer",
       "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
+      "valueType": 1,
+      "isDiscrete": true,
+      "sysexOffset": 21
     },
     {
       "index": 22,
-      "id": "u_p1_mt32PenvTimeKf",
-      "name": "P1 P-Env Time KF",
+      "id": "u_pitchEnv_timeKf",
+      "name": "Upper P-Env Time KF",
       "group": "Pitch",
       "min": 0,
       "max": 4,
@@ -324,11 +366,12 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 22
     },
     {
       "index": 23,
-      "id": "u_p1_mt32LfoRate",
+      "id": "u_p1_lfoRate",
       "name": "P1 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -338,11 +381,12 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 23
     },
     {
       "index": 24,
-      "id": "u_p1_mt32LfoDepth",
+      "id": "u_p1_lfoDepth",
       "name": "P1 LFO Depth",
       "group": "LFO",
       "min": 0,
@@ -352,7 +396,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 24
     },
     {
       "index": 25,
@@ -366,7 +411,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": 74,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 25
     },
     {
       "index": 26,
@@ -380,7 +426,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": 71,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 26
     },
     {
       "index": 27,
@@ -394,7 +441,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 27
     },
     {
       "index": 28,
@@ -408,7 +456,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 28
     },
     {
       "index": 29,
@@ -422,7 +471,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 29
     },
     {
       "index": 30,
@@ -436,7 +486,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 30
     },
     {
       "index": 31,
@@ -450,7 +501,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 31
     },
     {
       "index": 32,
@@ -464,7 +516,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 32
     },
     {
       "index": 33,
@@ -478,7 +531,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 33
     },
     {
       "index": 34,
@@ -492,7 +546,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 34
     },
     {
       "index": 35,
@@ -506,7 +561,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 35
     },
     {
       "index": 36,
@@ -520,7 +576,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 36
     },
     {
       "index": 37,
@@ -534,7 +591,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 37
     },
     {
       "index": 38,
@@ -548,7 +606,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 38
     },
     {
       "index": 39,
@@ -562,7 +621,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 39
     },
     {
       "index": 40,
@@ -576,7 +636,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 40
     },
     {
       "index": 41,
@@ -590,7 +651,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 41
     },
     {
       "index": 42,
@@ -604,7 +666,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 42
     },
     {
       "index": 43,
@@ -618,7 +681,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 43
     },
     {
       "index": 44,
@@ -632,7 +696,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 44
     },
     {
       "index": 45,
@@ -646,7 +711,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": 73,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 45
     },
     {
       "index": 46,
@@ -660,7 +726,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 46
     },
     {
       "index": 47,
@@ -674,7 +741,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 47
     },
     {
       "index": 48,
@@ -688,7 +756,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 48
     },
     {
       "index": 49,
@@ -702,7 +771,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": 72,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 49
     },
     {
       "index": 50,
@@ -716,7 +786,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 50
     },
     {
       "index": 51,
@@ -730,7 +801,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 51
     },
     {
       "index": 52,
@@ -744,7 +816,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 52
     },
     {
       "index": 53,
@@ -758,7 +831,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 53
     },
     {
       "index": 54,
@@ -772,7 +846,8 @@ export const PARAMETERS_SPEC = {
       "type": "boolean",
       "cc": -1,
       "valueType": 3,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 54
     },
     {
       "index": 55,
@@ -786,7 +861,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 55
     },
     {
       "index": 56,
@@ -800,7 +876,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 56
     },
     {
       "index": 57,
@@ -814,7 +891,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 57
     },
     {
       "index": 58,
@@ -828,7 +906,12 @@ export const PARAMETERS_SPEC = {
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ],
+      "sysexOffset": 58
     },
     {
       "index": 59,
@@ -842,7 +925,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 59
     },
     {
       "index": 60,
@@ -856,7 +940,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 60
     },
     {
       "index": 61,
@@ -870,11 +955,12 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 61
     },
     {
       "index": 62,
-      "id": "u_p2_mt32PenvDepth",
+      "id": "u_p2_penvDepth",
       "name": "P2 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -884,39 +970,44 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 62
     },
     {
       "index": 63,
-      "id": "u_p2_mt32PenvVelo",
-      "name": "P2 P-Env Velo",
+      "id": "u_p2_reserved0",
+      "name": "Upper Reserved 0",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
-      "default": 0,
-      "def": 0,
-      "type": "continuous",
-      "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
-    },
-    {
-      "index": 64,
-      "id": "u_p2_mt32PenvTimeKf",
-      "name": "P2 P-Env Time KF",
-      "group": "Pitch",
-      "min": 0,
-      "max": 4,
+      "max": 1,
       "default": 0,
       "def": 0,
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "hidden": true,
+      "sysexOffset": 63
+    },
+    {
+      "index": 64,
+      "id": "u_p2_reserved1",
+      "name": "Upper Reserved 1",
+      "group": "Pitch",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "def": 0,
+      "type": "integer",
+      "cc": -1,
+      "valueType": 1,
+      "isDiscrete": true,
+      "hidden": true,
+      "sysexOffset": 64
     },
     {
       "index": 65,
-      "id": "u_p2_mt32LfoRate",
+      "id": "u_p2_lfoRate",
       "name": "P2 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -926,11 +1017,12 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 65
     },
     {
       "index": 66,
-      "id": "u_p2_mt32LfoDepth",
+      "id": "u_p2_lfoDepth",
       "name": "P2 LFO Depth",
       "group": "LFO",
       "min": 0,
@@ -940,7 +1032,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 66
     },
     {
       "index": 67,
@@ -954,7 +1047,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 67
     },
     {
       "index": 68,
@@ -968,7 +1062,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 68
     },
     {
       "index": 69,
@@ -982,7 +1077,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 69
     },
     {
       "index": 70,
@@ -996,7 +1092,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 70
     },
     {
       "index": 71,
@@ -1010,7 +1107,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 71
     },
     {
       "index": 72,
@@ -1024,7 +1122,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 72
     },
     {
       "index": 73,
@@ -1038,7 +1137,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 73
     },
     {
       "index": 74,
@@ -1052,7 +1152,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 74
     },
     {
       "index": 75,
@@ -1066,7 +1167,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 75
     },
     {
       "index": 76,
@@ -1080,7 +1182,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 76
     },
     {
       "index": 77,
@@ -1094,7 +1197,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 77
     },
     {
       "index": 78,
@@ -1108,7 +1212,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 78
     },
     {
       "index": 79,
@@ -1122,7 +1227,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 79
     },
     {
       "index": 80,
@@ -1136,7 +1242,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 80
     },
     {
       "index": 81,
@@ -1150,7 +1257,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 81
     },
     {
       "index": 82,
@@ -1164,7 +1272,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 82
     },
     {
       "index": 83,
@@ -1178,7 +1287,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 83
     },
     {
       "index": 84,
@@ -1192,7 +1302,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 84
     },
     {
       "index": 85,
@@ -1206,7 +1317,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 85
     },
     {
       "index": 86,
@@ -1220,7 +1332,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 86
     },
     {
       "index": 87,
@@ -1234,7 +1347,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 87
     },
     {
       "index": 88,
@@ -1248,7 +1362,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 88
     },
     {
       "index": 89,
@@ -1262,7 +1377,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 89
     },
     {
       "index": 90,
@@ -1276,7 +1392,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 90
     },
     {
       "index": 91,
@@ -1290,7 +1407,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 91
     },
     {
       "index": 92,
@@ -1304,7 +1422,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 92
     },
     {
       "index": 93,
@@ -1318,7 +1437,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 93
     },
     {
       "index": 94,
@@ -1332,7 +1452,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 94
     },
     {
       "index": 95,
@@ -1346,7 +1467,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 95
     },
     {
       "index": 96,
@@ -1360,7 +1482,8 @@ export const PARAMETERS_SPEC = {
       "type": "boolean",
       "cc": -1,
       "valueType": 3,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 96
     },
     {
       "index": 97,
@@ -1374,7 +1497,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 97
     },
     {
       "index": 98,
@@ -1388,7 +1512,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 98
     },
     {
       "index": 99,
@@ -1402,7 +1527,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 99
     },
     {
       "index": 100,
@@ -1416,7 +1542,12 @@ export const PARAMETERS_SPEC = {
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ],
+      "sysexOffset": 100
     },
     {
       "index": 101,
@@ -1430,7 +1561,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 101
     },
     {
       "index": 102,
@@ -1444,7 +1576,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 102
     },
     {
       "index": 103,
@@ -1458,11 +1591,12 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 103
     },
     {
       "index": 104,
-      "id": "l_p1_mt32PenvDepth",
+      "id": "l_p1_penvDepth",
       "name": "P3 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -1472,26 +1606,28 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 104
     },
     {
       "index": 105,
-      "id": "l_p1_mt32PenvVelo",
-      "name": "P3 P-Env Velo",
+      "id": "l_pitchEnv_veloMode",
+      "name": "Lower P-Env Velo Mode",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
+      "max": 3,
       "default": 0,
       "def": 0,
-      "type": "continuous",
+      "type": "integer",
       "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
+      "valueType": 1,
+      "isDiscrete": true,
+      "sysexOffset": 105
     },
     {
       "index": 106,
-      "id": "l_p1_mt32PenvTimeKf",
-      "name": "P3 P-Env Time KF",
+      "id": "l_pitchEnv_timeKf",
+      "name": "Lower P-Env Time KF",
       "group": "Pitch",
       "min": 0,
       "max": 4,
@@ -1500,11 +1636,12 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 106
     },
     {
       "index": 107,
-      "id": "l_p1_mt32LfoRate",
+      "id": "l_p1_lfoRate",
       "name": "P3 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -1514,11 +1651,12 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 107
     },
     {
       "index": 108,
-      "id": "l_p1_mt32LfoDepth",
+      "id": "l_p1_lfoDepth",
       "name": "P3 LFO Depth",
       "group": "LFO",
       "min": 0,
@@ -1528,7 +1666,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 108
     },
     {
       "index": 109,
@@ -1542,7 +1681,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 109
     },
     {
       "index": 110,
@@ -1556,7 +1696,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 110
     },
     {
       "index": 111,
@@ -1570,7 +1711,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 111
     },
     {
       "index": 112,
@@ -1584,7 +1726,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 112
     },
     {
       "index": 113,
@@ -1598,7 +1741,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 113
     },
     {
       "index": 114,
@@ -1612,7 +1756,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 114
     },
     {
       "index": 115,
@@ -1626,7 +1771,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 115
     },
     {
       "index": 116,
@@ -1640,7 +1786,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 116
     },
     {
       "index": 117,
@@ -1654,7 +1801,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 117
     },
     {
       "index": 118,
@@ -1668,7 +1816,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 118
     },
     {
       "index": 119,
@@ -1682,7 +1831,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 119
     },
     {
       "index": 120,
@@ -1696,7 +1846,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 120
     },
     {
       "index": 121,
@@ -1710,7 +1861,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 121
     },
     {
       "index": 122,
@@ -1724,7 +1876,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 122
     },
     {
       "index": 123,
@@ -1738,7 +1891,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 123
     },
     {
       "index": 124,
@@ -1752,7 +1906,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 124
     },
     {
       "index": 125,
@@ -1766,7 +1921,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 125
     },
     {
       "index": 126,
@@ -1780,7 +1936,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 126
     },
     {
       "index": 127,
@@ -1794,7 +1951,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 127
     },
     {
       "index": 128,
@@ -1808,7 +1966,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 128
     },
     {
       "index": 129,
@@ -1822,7 +1981,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 129
     },
     {
       "index": 130,
@@ -1836,7 +1996,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 130
     },
     {
       "index": 131,
@@ -1850,7 +2011,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 131
     },
     {
       "index": 132,
@@ -1864,7 +2026,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 132
     },
     {
       "index": 133,
@@ -1878,7 +2041,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 133
     },
     {
       "index": 134,
@@ -1892,7 +2056,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 134
     },
     {
       "index": 135,
@@ -1906,7 +2071,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 135
     },
     {
       "index": 136,
@@ -1920,7 +2086,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 136
     },
     {
       "index": 137,
@@ -1934,7 +2101,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 137
     },
     {
       "index": 138,
@@ -1948,7 +2116,8 @@ export const PARAMETERS_SPEC = {
       "type": "boolean",
       "cc": -1,
       "valueType": 3,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 138
     },
     {
       "index": 139,
@@ -1962,7 +2131,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 139
     },
     {
       "index": 140,
@@ -1976,7 +2146,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 140
     },
     {
       "index": 141,
@@ -1990,7 +2161,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 141
     },
     {
       "index": 142,
@@ -2004,7 +2176,12 @@ export const PARAMETERS_SPEC = {
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ],
+      "sysexOffset": 142
     },
     {
       "index": 143,
@@ -2018,7 +2195,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 143
     },
     {
       "index": 144,
@@ -2032,7 +2210,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 144
     },
     {
       "index": 145,
@@ -2046,11 +2225,12 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 145
     },
     {
       "index": 146,
-      "id": "l_p2_mt32PenvDepth",
+      "id": "l_p2_penvDepth",
       "name": "P4 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -2060,39 +2240,44 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 146
     },
     {
       "index": 147,
-      "id": "l_p2_mt32PenvVelo",
-      "name": "P4 P-Env Velo",
+      "id": "l_p2_reserved0",
+      "name": "Lower Reserved 0",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
-      "default": 0,
-      "def": 0,
-      "type": "continuous",
-      "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
-    },
-    {
-      "index": 148,
-      "id": "l_p2_mt32PenvTimeKf",
-      "name": "P4 P-Env Time KF",
-      "group": "Pitch",
-      "min": 0,
-      "max": 4,
+      "max": 1,
       "default": 0,
       "def": 0,
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "hidden": true,
+      "sysexOffset": 147
+    },
+    {
+      "index": 148,
+      "id": "l_p2_reserved1",
+      "name": "Lower Reserved 1",
+      "group": "Pitch",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "def": 0,
+      "type": "integer",
+      "cc": -1,
+      "valueType": 1,
+      "isDiscrete": true,
+      "hidden": true,
+      "sysexOffset": 148
     },
     {
       "index": 149,
-      "id": "l_p2_mt32LfoRate",
+      "id": "l_p2_lfoRate",
       "name": "P4 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -2102,11 +2287,12 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 149
     },
     {
       "index": 150,
-      "id": "l_p2_mt32LfoDepth",
+      "id": "l_p2_lfoDepth",
       "name": "P4 LFO Depth",
       "group": "LFO",
       "min": 0,
@@ -2116,7 +2302,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 150
     },
     {
       "index": 151,
@@ -2130,7 +2317,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 151
     },
     {
       "index": 152,
@@ -2144,7 +2332,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 152
     },
     {
       "index": 153,
@@ -2158,7 +2347,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 153
     },
     {
       "index": 154,
@@ -2172,7 +2362,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 154
     },
     {
       "index": 155,
@@ -2186,7 +2377,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 155
     },
     {
       "index": 156,
@@ -2200,7 +2392,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 156
     },
     {
       "index": 157,
@@ -2214,7 +2407,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 157
     },
     {
       "index": 158,
@@ -2228,7 +2422,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 158
     },
     {
       "index": 159,
@@ -2242,7 +2437,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 159
     },
     {
       "index": 160,
@@ -2256,7 +2452,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 160
     },
     {
       "index": 161,
@@ -2270,7 +2467,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 161
     },
     {
       "index": 162,
@@ -2284,7 +2482,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 162
     },
     {
       "index": 163,
@@ -2298,7 +2497,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 163
     },
     {
       "index": 164,
@@ -2312,7 +2512,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 164
     },
     {
       "index": 165,
@@ -2326,7 +2527,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 165
     },
     {
       "index": 166,
@@ -2340,7 +2542,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 166
     },
     {
       "index": 167,
@@ -2354,7 +2557,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 167
     },
     {
       "index": 168,
@@ -2368,7 +2572,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 168
     },
     {
       "index": 169,
@@ -2382,7 +2587,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 169
     },
     {
       "index": 170,
@@ -2396,7 +2602,8 @@ export const PARAMETERS_SPEC = {
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "sysexOffset": 170
     },
     {
       "index": 171,
@@ -2410,7 +2617,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 171
     },
     {
       "index": 172,
@@ -2424,7 +2632,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 172
     },
     {
       "index": 173,
@@ -2438,7 +2647,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 173
     },
     {
       "index": 174,
@@ -2452,7 +2662,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 174
     },
     {
       "index": 175,
@@ -2466,7 +2677,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 175
     },
     {
       "index": 176,
@@ -2480,7 +2692,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 176
     },
     {
       "index": 177,
@@ -2494,7 +2707,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 177
     },
     {
       "index": 178,
@@ -2508,7 +2722,8 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 178
     },
     {
       "index": 179,
@@ -2522,7 +2737,12 @@ export const PARAMETERS_SPEC = {
       "type": "continuous",
       "cc": -1,
       "valueType": 0,
-      "isDiscrete": false
+      "isDiscrete": false,
+      "sysexOffset": 179
     }
   ]
 };
+
+export const PARAM_LOOKUP = new Map(
+  PARAMETERS_SPEC.parameters.map((p) => [p.id, p])
+);

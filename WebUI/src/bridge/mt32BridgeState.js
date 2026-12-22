@@ -1,5 +1,7 @@
 import { CM32_FACTORY_NAMES, unpackCm32HexToFlatParams, unpackLa50SyxHexToFlatParams } from '@abdsynths/shared/components/synth-engines';
 import { PARAMETERS_SPEC } from '../contracts/registry.gen.js';
+import { parseRpcResult as parse } from './rpcResult.js';
+import { toEngineKey } from './mt32ParamKeys.js';
 
 export function buildInitialMt32Presets() {
   return CM32_FACTORY_NAMES.map((name, index) => ({ index, name, categoryId: 0 }));
@@ -8,8 +10,7 @@ export function buildInitialMt32Presets() {
 export function createMt32BridgeState({ specs, rpc, isNative, wasmBridge, autoStart, onState, onPresets, onTelemetry }) {
   const state = { patchName: CM32_FACTORY_NAMES[0] || 'AcouPiano1', 'u.toneName': 'Partials 1-2', 'l.toneName': 'Partials 3-4' };
   for (const p of PARAMETERS_SPEC.parameters) {
-    const key = (p.id.startsWith('u_') || p.id.startsWith('l_')) ? p.id.replace(/_/g, '.') : p.id;
-    state[key] = p.default ?? 0;
+    state[toEngineKey(p.id)] = p.default ?? 0;
   }
   for (const [key, sp] of Object.entries(specs)) {
     if (!(key in state)) state[key] = sp?.defaultValue ?? 0;
@@ -27,7 +28,6 @@ export function createMt32BridgeState({ specs, rpc, isNative, wasmBridge, autoSt
   const getPresetName = () => presetName || factoryPresets[presetIndex]?.name || `Timbre ${presetIndex + 1}`;
   const emitState = () => onState({ ...state, presetIndex, presetName: getPresetName(), syxHex });
   const emitPresets = () => onPresets(factoryPresets);
-  const parse = (res) => (typeof res === 'string' ? JSON.parse(res) : res);
 
   const applyStateJson = (raw) => {
     try {

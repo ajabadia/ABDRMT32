@@ -7,6 +7,9 @@ import {
   createStandaloneArpRunner, createStandaloneMidiFxChain,
 } from '@abdsynths/shared/components';
 import { MpcPadModal } from '@abdsynths/shared/components/Pads/MpcPadModal.js';
+import { createStandaloneMidiLearn } from '@abdsynths/shared/components/midiLearn.js';
+import { PARAMETERS_SPEC } from '../contracts/registry.gen.js';
+import { toEngineKey } from '../bridge/mt32ParamKeys.js';
 import { createMt32ChordController } from './mt32ChordModal.js';
 
 const MT32_ARP_RATES = ['1/2', '1/4', '1/8 D', '1/8', '1/8 S', '1/8 T', '1/16', '1/16 S', '1/16 T', '1/32']
@@ -23,6 +26,10 @@ export function createMt32ToolsController(bridge, getLocale) {
     isNativeChasePart: () => false,
   });
   const midiModalBridge = midiFx.createModalBridge(0);
+  const midiLearn = createStandaloneMidiLearn(bridge, {
+    parameters: PARAMETERS_SPEC.parameters, synthName: 'ABDRMT32', storagePrefix: 'abdrmt32.midiLearn.',
+    bridgeKeyFor: (spec) => toEngineKey(spec?.id), getLocale,
+  });
   const unsubBridge = bridge.onStateChange?.(() => midiModal?.sync?.()) || null;
   const fxBridge = { ...bridge, noteOn: (n, v) => midiFx.noteOn(0, n, v), noteOff: (n) => midiFx.noteOff(0, n) };
   const arpEngine = createStandaloneArpRunner(fxBridge, { bpm });
@@ -117,7 +124,7 @@ export function createMt32ToolsController(bridge, getLocale) {
   }
 
   return {
-    openArpeggiator, openChordMemory: () => chordCtrl.open(), openMidiEffects, openMidiMonitor, openPianoRoll, openMpcPads,
+    openArpeggiator, openChordMemory: () => chordCtrl.open(), openMidiEffects, openMidiLearn: () => midiLearn.toggleDrawer(), startMidiLearn: () => midiLearn.start(), handleMidiBytes: (d, p) => midiLearn.handleMidiBytes(d, p), openMidiMonitor, openPianoRoll, openMpcPads,
     recordChordNote: (n, on) => chordCtrl.recordNote(n, on),
     handleKeyboardNote: (n, on, vel = 0.85) => {
       chordCtrl.recordNote(n, on);
@@ -129,7 +136,7 @@ export function createMt32ToolsController(bridge, getLocale) {
     setLocale: (loc) => { chordCtrl.setLocale(loc); padModal?.setLocale?.(loc); midiMon?.setLocale?.(loc); },
     destroy() {
       unsubBridge?.(); stopPlayback(); midiFx.destroy(); arpEngine.destroy();
-      chordCtrl.destroy(); arpModal?.destroy?.(); pr?.destroy?.(); padModal?.destroy?.(); midiModal?.destroy?.(); midiMon?.destroy?.();
+      chordCtrl.destroy(); arpModal?.destroy?.(); pr?.destroy?.(); padModal?.destroy?.(); midiModal?.destroy?.(); midiMon?.destroy?.(); midiLearn.destroy();
     },
   };
 }

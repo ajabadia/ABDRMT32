@@ -49,6 +49,8 @@ public:
     [[nodiscard]] const char* getEngineTypeId() const noexcept override { return "cm32_synth"; }
     [[nodiscard]] const char* getEngineDisplayName() const noexcept override { return "ABDRMT32"; }
     [[nodiscard]] bool supportsDrumMode() const noexcept override { return true; }
+    [[nodiscard]] abd::engines::EngineDescriptor getDescriptor() const noexcept override
+    { return { "cm32_synth", "ABDRMT32 (Roland MT-32 / CM-32L)", true, true, 16 }; }
 
     [[nodiscard]] const abd::engines::EngineControlInputDescriptor* getControlInputDescriptors(std::size_t& outCount) const noexcept override;
     void setControlInputs(const float* valuesByDestId, std::size_t arraySize) noexcept override;

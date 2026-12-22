@@ -103,6 +103,8 @@ class Mt32WorkletProcessor extends AudioWorkletProcessor {
     else if (d.type === 'NOTE_OFF') { this.heldNotes.delete(d.note | 0); w.abd_wasm_note_off(this.handle, d.note | 0); }
     else if (d.type === 'ALL_NOTES_OFF') { this.heldNotes.clear(); w.abd_wasm_all_notes_off(this.handle); }
     else if (d.type === 'SET_PARAM_INDEX') w.abd_wasm_set_param(this.handle, d.index >>> 0, Number(d.value) || 0);
+    else if (d.type === 'SET_PARAM_KEY' && typeof w.abd_wasm_set_param_by_key === 'function')
+      w.abd_wasm_set_param_by_key(this.handle, this._writeText(this.jsonPtr, JSON_BUF_BYTES, String(d.key || '')), Number(d.value) || 0);
     else if (d.type === 'RAW_MIDI' && d.bytes?.length > 0 && d.bytes.length <= MIDI_BUF_BYTES) {
       if (this.HEAPU8.buffer !== w.memory.buffer) this._syncViews();
       for (let i = 0; i < d.bytes.length; ++i) this.HEAPU8[this.midiPtr + i] = d.bytes[i] & 0xff;

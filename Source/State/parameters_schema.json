@@ -15,7 +15,13 @@
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "MT-32 Old",
+        "MT-32 New",
+        "CM-32L / LAPC-I",
+        "D-110"
+      ]
     },
     {
       "index": 1,
@@ -85,7 +91,13 @@
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Room",
+        "Hall",
+        "Plate",
+        "Tap Delay"
+      ]
     },
     {
       "index": 6,
@@ -169,7 +181,12 @@
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Whole",
+        "Dual",
+        "Split"
+      ]
     },
     {
       "index": 12,
@@ -239,7 +256,11 @@
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ]
     },
     {
       "index": 17,
@@ -285,7 +306,7 @@
     },
     {
       "index": 20,
-      "id": "u_p1_mt32PenvDepth",
+      "id": "u_p1_penvDepth",
       "name": "P1 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -299,22 +320,22 @@
     },
     {
       "index": 21,
-      "id": "u_p1_mt32PenvVelo",
-      "name": "P1 P-Env Velo",
+      "id": "u_pitchEnv_veloMode",
+      "name": "Upper P-Env Velo Mode",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
+      "max": 3,
       "default": 0,
       "def": 0,
-      "type": "continuous",
+      "type": "integer",
       "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
+      "valueType": 1,
+      "isDiscrete": true
     },
     {
       "index": 22,
-      "id": "u_p1_mt32PenvTimeKf",
-      "name": "P1 P-Env Time KF",
+      "id": "u_pitchEnv_timeKf",
+      "name": "Upper P-Env Time KF",
       "group": "Pitch",
       "min": 0,
       "max": 4,
@@ -327,7 +348,7 @@
     },
     {
       "index": 23,
-      "id": "u_p1_mt32LfoRate",
+      "id": "u_p1_lfoRate",
       "name": "P1 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -341,7 +362,7 @@
     },
     {
       "index": 24,
-      "id": "u_p1_mt32LfoDepth",
+      "id": "u_p1_lfoDepth",
       "name": "P1 LFO Depth",
       "group": "LFO",
       "min": 0,
@@ -827,7 +848,11 @@
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ]
     },
     {
       "index": 59,
@@ -873,7 +898,7 @@
     },
     {
       "index": 62,
-      "id": "u_p2_mt32PenvDepth",
+      "id": "u_p2_penvDepth",
       "name": "P2 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -887,35 +912,37 @@
     },
     {
       "index": 63,
-      "id": "u_p2_mt32PenvVelo",
-      "name": "P2 P-Env Velo",
+      "id": "u_p2_reserved0",
+      "name": "Upper Reserved 0",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
-      "default": 0,
-      "def": 0,
-      "type": "continuous",
-      "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
-    },
-    {
-      "index": 64,
-      "id": "u_p2_mt32PenvTimeKf",
-      "name": "P2 P-Env Time KF",
-      "group": "Pitch",
-      "min": 0,
-      "max": 4,
+      "max": 1,
       "default": 0,
       "def": 0,
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "hidden": true
+    },
+    {
+      "index": 64,
+      "id": "u_p2_reserved1",
+      "name": "Upper Reserved 1",
+      "group": "Pitch",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "def": 0,
+      "type": "integer",
+      "cc": -1,
+      "valueType": 1,
+      "isDiscrete": true,
+      "hidden": true
     },
     {
       "index": 65,
-      "id": "u_p2_mt32LfoRate",
+      "id": "u_p2_lfoRate",
       "name": "P2 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -929,7 +956,7 @@
     },
     {
       "index": 66,
-      "id": "u_p2_mt32LfoDepth",
+      "id": "u_p2_lfoDepth",
       "name": "P2 LFO Depth",
       "group": "LFO",
       "min": 0,
@@ -1415,7 +1442,11 @@
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ]
     },
     {
       "index": 101,
@@ -1461,7 +1492,7 @@
     },
     {
       "index": 104,
-      "id": "l_p1_mt32PenvDepth",
+      "id": "l_p1_penvDepth",
       "name": "P3 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -1475,22 +1506,22 @@
     },
     {
       "index": 105,
-      "id": "l_p1_mt32PenvVelo",
-      "name": "P3 P-Env Velo",
+      "id": "l_pitchEnv_veloMode",
+      "name": "Lower P-Env Velo Mode",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
+      "max": 3,
       "default": 0,
       "def": 0,
-      "type": "continuous",
+      "type": "integer",
       "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
+      "valueType": 1,
+      "isDiscrete": true
     },
     {
       "index": 106,
-      "id": "l_p1_mt32PenvTimeKf",
-      "name": "P3 P-Env Time KF",
+      "id": "l_pitchEnv_timeKf",
+      "name": "Lower P-Env Time KF",
       "group": "Pitch",
       "min": 0,
       "max": 4,
@@ -1503,7 +1534,7 @@
     },
     {
       "index": 107,
-      "id": "l_p1_mt32LfoRate",
+      "id": "l_p1_lfoRate",
       "name": "P3 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -1517,7 +1548,7 @@
     },
     {
       "index": 108,
-      "id": "l_p1_mt32LfoDepth",
+      "id": "l_p1_lfoDepth",
       "name": "P3 LFO Depth",
       "group": "LFO",
       "min": 0,
@@ -2003,7 +2034,11 @@
       "type": "choice",
       "cc": -1,
       "valueType": 2,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "choices": [
+        "Square",
+        "Sawtooth"
+      ]
     },
     {
       "index": 143,
@@ -2049,7 +2084,7 @@
     },
     {
       "index": 146,
-      "id": "l_p2_mt32PenvDepth",
+      "id": "l_p2_penvDepth",
       "name": "P4 P-Env Depth",
       "group": "Pitch",
       "min": 0,
@@ -2063,35 +2098,37 @@
     },
     {
       "index": 147,
-      "id": "l_p2_mt32PenvVelo",
-      "name": "P4 P-Env Velo",
+      "id": "l_p2_reserved0",
+      "name": "Lower Reserved 0",
       "group": "Pitch",
       "min": 0,
-      "max": 100,
-      "default": 0,
-      "def": 0,
-      "type": "continuous",
-      "cc": -1,
-      "valueType": 0,
-      "isDiscrete": false
-    },
-    {
-      "index": 148,
-      "id": "l_p2_mt32PenvTimeKf",
-      "name": "P4 P-Env Time KF",
-      "group": "Pitch",
-      "min": 0,
-      "max": 4,
+      "max": 1,
       "default": 0,
       "def": 0,
       "type": "integer",
       "cc": -1,
       "valueType": 1,
-      "isDiscrete": true
+      "isDiscrete": true,
+      "hidden": true
+    },
+    {
+      "index": 148,
+      "id": "l_p2_reserved1",
+      "name": "Lower Reserved 1",
+      "group": "Pitch",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "def": 0,
+      "type": "integer",
+      "cc": -1,
+      "valueType": 1,
+      "isDiscrete": true,
+      "hidden": true
     },
     {
       "index": 149,
-      "id": "l_p2_mt32LfoRate",
+      "id": "l_p2_lfoRate",
       "name": "P4 LFO Rate",
       "group": "LFO",
       "min": 0,
@@ -2105,7 +2142,7 @@
     },
     {
       "index": 150,
-      "id": "l_p2_mt32LfoDepth",
+      "id": "l_p2_lfoDepth",
       "name": "P4 LFO Depth",
       "group": "LFO",
       "min": 0,

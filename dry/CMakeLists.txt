@@ -20,7 +20,15 @@ set(ABDSHARED_BUILD_BANKMANAGER OFF CACHE BOOL "" FORCE)
 set(ABDSHARED_BUILD_AUDIOCOMPARATOR OFF CACHE BOOL "" FORCE)
 set(ABDSHARED_BUILD_PLUGINWRAPPER ON CACHE BOOL "" FORCE)
 
-add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/Code" "${CMAKE_BINARY_DIR}/ABDShared_build")
+if(DEFINED ENV{ABDSHARED_CODE_DIR} AND NOT DEFINED ABDSHARED_CODE_DIR)
+    set(ABDSHARED_CODE_DIR "$ENV{ABDSHARED_CODE_DIR}")
+endif()
+if(NOT DEFINED ABDSHARED_CODE_DIR)
+    set(ABDSHARED_CODE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/Code")
+endif()
+set(ABDSHARED_CODE_DIR "${ABDSHARED_CODE_DIR}" CACHE PATH "Path to ABDShared Code directory")
+get_filename_component(ABDSHARED_SOURCE_ROOT "${ABDSHARED_CODE_DIR}" DIRECTORY)
+add_subdirectory("${ABDSHARED_CODE_DIR}" "${CMAKE_BINARY_DIR}/ABDShared_build")
 
 set(MT32_ROOT "${CMAKE_CURRENT_LIST_DIR}/..")
 include("${MT32_ROOT}/DspSources.cmake")
@@ -29,8 +37,8 @@ add_library(abdrmt32_engine STATIC ${ABDRMT32_ADAPTER_SOURCES})
 target_compile_definitions(abdrmt32_engine PRIVATE ABDRMT32_HAS_WORKSPACE_SEEDER=1)
 target_include_directories(abdrmt32_engine PUBLIC
     "${MT32_ROOT}/Source"
-    "${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/Code"
-    "${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/SDKs/choc"
+    "${ABDSHARED_CODE_DIR}"
+    "${ABDSHARED_SOURCE_ROOT}/SDKs/choc"
 )
 if(MSVC)
     target_compile_options(abdrmt32_engine PRIVATE /W4 /wd4324 /permissive- /Zc:__cplusplus /Zc:inline)
@@ -72,7 +80,7 @@ endif()
 
 set(MT32_ROM_BANK_SIDECAR "${MT32_ROOT}/Roland_CM32L_V102.abdbank")
 if(NOT EXISTS "${MT32_ROM_BANK_SIDECAR}")
-    set(MT32_ROM_BANK_SIDECAR "${MT32_ROOT}/../ABDMCX0X/WebUI/dist/banks/PENDING/Roland_CM32L_V102.abdbank")
+    set(MT32_ROM_BANK_SIDECAR "${MT32_ROOT}/../ABDMCX0X/WebUI/dist/banks/Roland_CM32L_V102.abdbank")
 endif()
 if(EXISTS "${MT32_ROM_BANK_SIDECAR}")
     foreach(_mt_tgt IN ITEMS ABDRMT32_Standalone ABDRMT32_VST3 ABDRMT32_CLAP)

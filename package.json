@@ -1,6 +1,7 @@
 {
   "name": "abdrmt32",
   "version": "0.1.0",
+  "private": true,
   "description": "ABDRMT32 — Roland MT-32 / CM-32L / LAPC-I Linear Arithmetic Synthesizer (ABDShared::LinearArithmetic)",
   "type": "module",
   "scripts": {

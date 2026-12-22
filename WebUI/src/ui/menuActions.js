@@ -78,6 +78,7 @@ export function createMt32MenuActionHandler(ctx) {
     else if (action === 'openPianoRoll') toolsModals.openPianoRoll();
     else if (action === 'openMpcPads') toolsModals.openMpcPads();
     else if (action === 'openMidiEffects') toolsModals.openMidiEffects?.('chase');
+    else if (action === 'openMidiLearn') toolsModals.openMidiLearn?.();
     else if (action === 'openMidiMonitor') toolsModals.openMidiMonitor?.();
     else if (action === 'openFxTopology') fxRack?.openTopology?.();
   };

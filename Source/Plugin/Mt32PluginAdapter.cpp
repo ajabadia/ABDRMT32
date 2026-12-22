@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <string_view>
 
 namespace abd::mt32::plugin
 {
@@ -25,6 +26,8 @@ Abdrmt32PluginEngine::Abdrmt32PluginEngine()
         std::uint32_t flags = abd::plugin::kParamAutomatable;
         if (s.valueType == 3u) flags |= abd::plugin::kParamBoolean;
         else if (s.isDiscrete) flags |= abd::plugin::kParamStepped;
+        if (std::string_view(s.id).find("_reserved") != std::string_view::npos)
+            flags = abd::plugin::kParamHidden | abd::plugin::kParamReadOnly; // index-stability slot, no engine target
         descriptors_[i] = { s.index, s.id, s.name, s.group, s.minValue, s.maxValue, s.defaultValue, flags };
         paramStore_.registerSlot(abd::synth::FlatParamSlotMeta {
             s.id, s.minValue, s.maxValue, s.defaultValue, s.isDiscrete

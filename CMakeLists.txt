@@ -25,8 +25,8 @@ set(ABDSHARED_BUILD_PLUGINWRAPPER OFF CACHE BOOL "" FORCE)
 add_subdirectory("${ABDSHARED_CODE_DIR}" "${CMAKE_BINARY_DIR}/ABDShared_build")
 include("${CMAKE_CURRENT_LIST_DIR}/DspSources.cmake")
 
-set(ABDRMT32_TEST_BANK_PATH "${CMAKE_CURRENT_LIST_DIR}/Roland_CM32L_V102.abdbank"
-    CACHE FILEPATH "Local Roland_CM32L_V102.abdbank fixture for C++ tests; bank checks skip when missing")
+set(ABDRMT32_TEST_BANK_PATH "${CMAKE_CURRENT_LIST_DIR}/../WORKING FOLDER/ABDSynths/ABDRMT32/Banks/Factory/Roland_CM32L_V102.abdbank"
+    CACHE FILEPATH "Factory Roland_CM32L_V102.abdbank fixture for C++ tests; bank checks skip when missing")
 get_filename_component(ABDRMT32_TEST_BANK_PATH_ABS "${ABDRMT32_TEST_BANK_PATH}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_LIST_DIR}")
 file(TO_CMAKE_PATH "${ABDRMT32_TEST_BANK_PATH_ABS}" ABDRMT32_TEST_BANK_PATH_CMAKE)
 

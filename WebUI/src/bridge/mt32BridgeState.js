@@ -1,6 +1,6 @@
 import { CM32_FACTORY_NAMES, unpackCm32HexToFlatParams, unpackLa50SyxHexToFlatParams } from '@abdsynths/shared/components/synth-engines';
 import { PARAMETERS_SPEC } from '../contracts/registry.gen.js';
-import { parseRpcResult as parse } from './rpcResult.js';
+import { parseRpcResult as parse, parsePresetList } from './rpcResult.js';
 import { toEngineKey } from './mt32ParamKeys.js';
 
 export function buildInitialMt32Presets() {
@@ -58,9 +58,9 @@ export function createMt32BridgeState({ specs, rpc, isNative, wasmBridge, autoSt
   const refreshNativePresets = async () => {
     if (!isNative) return;
     try {
-      const obj = parse(await rpc('getFactoryPresets', {}));
-      if (Array.isArray(obj?.presets) && obj.presets.length > 0) {
-        factoryPresets = obj.presets;
+      const list = parsePresetList(await rpc('getFactoryPresets', {}));
+      if (list.length > 0) {
+        factoryPresets = list;
         emitPresets();
         emitState();
       }

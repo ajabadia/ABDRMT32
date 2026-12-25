@@ -35,34 +35,39 @@ Abdrmt32PluginEngine::Abdrmt32PluginEngine()
         groups_.assignParam(s.index, groupIdForName(s.group));
     }
 
-    auto& eng = standaloneEngine_.engine();
-    eng.configureAsCm32();
-    eng.prepare(48000.0, 512);
-    probe_.prepare(48000.0);
+    controlEngine_.configureAsCm32();
+    audioEngine_.configureAsCm32();
+    audioEngine_.attachWavePool(&audioFallbackWavePool_);
+    prepare(48000.0, 512);
     (void)bootstrapWorkspaceAndMountBank();
-    (void)loadFactoryPresetLocked(0);
-    syncStoreFromEngine();
+    (void)loadFactoryPreset(0);
 }
 
 void Abdrmt32PluginEngine::prepare(double sampleRate, int maxBlockSize) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
+    std::lock_guard<std::mutex> lk(controlMutex_);
     sampleRate_ = (sampleRate > 1000.0) ? sampleRate : 48000.0;
-    standaloneEngine_.engine().prepare(sampleRate_, maxBlockSize);
-    probe_.setSampleRate(sampleRate_);
+    controlEngine_.prepare(sampleRate_, maxBlockSize);
+    audioEngine_.prepare(sampleRate_, maxBlockSize);
+    probe_.prepare(sampleRate_);
 }
 
 void Abdrmt32PluginEngine::reset() noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().reset();
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    controlEngine_.reset();
+    audioEngine_.reset();
     probe_.reset();
-    midiRouter_.reset();
-    liveTransport_.pitchBendSemitones = 0.0f;
-    liveTransport_.modWheel01 = 0.0f;
-    liveTransport_.aftertouch01 = 0.0f;
-    scopeRing_.fill(0.0f);
-    scopeWritePos_ = 0u;
+    controlMidiRouter_.reset();
+    audioMidiRouter_.reset();
+    controlTransport_.pitchBendSemitones = 0.0f;
+    controlTransport_.modWheel01 = 0.0f;
+    controlTransport_.aftertouch01 = 0.0f;
+    audioTransport_.pitchBendSemitones = 0.0f;
+    audioTransport_.modWheel01 = 0.0f;
+    audioTransport_.aftertouch01 = 0.0f;
+    for (auto& s : scopeRing_) s.store(0.0f, std::memory_order_relaxed);
+    scopeWritePos_.store(0u, std::memory_order_release);
     peakL_.store(0.0f, std::memory_order_relaxed);
     peakR_.store(0.0f, std::memory_order_relaxed);
 }
@@ -70,27 +75,40 @@ void Abdrmt32PluginEngine::reset() noexcept
 const abd::engines::EngineControlInputDescriptor*
 Abdrmt32PluginEngine::getControlInputDescriptors(std::size_t& outCount) const noexcept
 {
-    return standaloneEngine_.engine().getControlInputDescriptors(outCount);
+    return controlEngine_.getControlInputDescriptors(outCount);
 }
 
 void Abdrmt32PluginEngine::setControlInputs(const float* v, std::size_t n) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().setControlInputs(v, n);
+    const std::size_t count = std::min(n, controlInputAtomics_.size());
+    for (std::size_t i = 0; i < count; ++i)
+        controlInputAtomics_[i].store(v ? v[i] : 0.0f, std::memory_order_relaxed);
+    for (std::size_t i = count; i < controlInputAtomics_.size(); ++i)
+        controlInputAtomics_[i].store(0.0f, std::memory_order_relaxed);
+    controlInputsDirty_.store(true, std::memory_order_release);
 }
 
 void Abdrmt32PluginEngine::clearControlInputs() noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().clearControlInputs();
+    for (auto& a : controlInputAtomics_) a.store(0.0f, std::memory_order_relaxed);
+    controlInputsDirty_.store(true, std::memory_order_release);
 }
 
 void Abdrmt32PluginEngine::setTransportContext(const abd::engines::EngineTransportContext& ctx) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    if (ctx.bpm > 10.0) liveTransport_.bpm = ctx.bpm;
-    liveTransport_.masterTuneSemitones = ctx.masterTuneSemitones;
-    standaloneEngine_.engine().setTransportContext(liveTransport_);
+    if (ctx.bpm > 10.0) transportBpmAtomic_.store(ctx.bpm, std::memory_order_relaxed);
+    transportMasterTuneAtomic_.store(ctx.masterTuneSemitones, std::memory_order_relaxed);
+}
+
+void Abdrmt32PluginEngine::publishSnapshotLocked() noexcept
+{
+    auto& slot = patchMailbox_.stagingSlot();
+    slot.patch = controlEngine_.patch();
+    abd::plugin::copyFixedSynthName(slot.presetName.data(), slot.presetName.size(), controlEngine_.getCurrentPresetName());
+    currentPresetName_ = slot.presetName;
+    bendRangeAtomic_.store(static_cast<float>(std::max<std::uint8_t>(1u, controlEngine_.patch().bendRange)),
+                           std::memory_order_relaxed);
+    patchMailbox_.publishFromControl();
 }
 
 int Abdrmt32PluginEngine::getFactoryPresetCount() const noexcept
@@ -110,27 +128,26 @@ int Abdrmt32PluginEngine::getFactoryPresetCategory(int i) const noexcept
     return ABDRMT32::Factory::kPresets[static_cast<std::size_t>(i)].category;
 }
 
-bool Abdrmt32PluginEngine::loadFactoryPresetLocked(int index) noexcept
+bool Abdrmt32PluginEngine::loadFactoryPresetLocked(int index) const noexcept
 {
     if (index < 0 || static_cast<std::size_t>(index) >= ABDRMT32::Factory::kPresetCount) return false;
     const auto& p = ABDRMT32::Factory::kPresets[static_cast<std::size_t>(index)];
-    auto& eng = standaloneEngine_.engine();
-    const auto activeProfile = eng.patch().profile;
-    if (!eng.loadMt32Timbre246(p.bytes.data())) return false;
-    eng.setModelProfile(activeProfile);
+    const auto activeProfile = controlEngine_.patch().profile;
+    if (!controlEngine_.loadMt32Timbre246(p.bytes.data())) return false;
+    controlEngine_.setModelProfile(activeProfile);
     currentPresetIndex_.store(index, std::memory_order_relaxed);
-    currentPresetName_.fill('\0');
-    const std::size_t len = std::min<std::size_t>(std::strlen(p.name), currentPresetName_.size() - 1u);
-    std::memcpy(currentPresetName_.data(), p.name, len);
+    abd::plugin::copyFixedSynthName(currentPresetName_.data(), currentPresetName_.size(), p.name);
     syncStoreFromEngine();
     return true;
 }
 
 bool Abdrmt32PluginEngine::loadFactoryPreset(int index) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    pendingProgramChange_.store(-1, std::memory_order_relaxed);
-    return loadFactoryPresetLocked(index);
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    drainControlMidiMirrorLocked();
+    const bool ok = loadFactoryPresetLocked(index);
+    if (ok) publishSnapshotLocked();
+    return ok;
 }
 
 const char* Abdrmt32PluginEngine::getCurrentPresetName() const noexcept

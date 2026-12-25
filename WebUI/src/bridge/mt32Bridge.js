@@ -19,8 +19,8 @@ export function createMt32Bridge(options = {}) {
   const chordCfg = { enabled: false, intervals: [0] }; const activeChordNotes = new Map();
 
   const wasmBridge = !isNative ? new BaseWasmAudioBridge({
-    processorName: 'mt32-wasm-processor',
-    workletUrls: ['/wasm/mt32Worklet.js', './wasm/mt32Worklet.js'],
+    processorName: 'abd-universal-wasm-processor',
+    workletUrls: ['/wasm/universalSynthWorklet.js', './wasm/universalSynthWorklet.js'],
     wasmUrls: ['/wasm/abdrmt32_dsp.wasm', './wasm/abdrmt32_dsp.wasm'],
   }) : null;
   const client = createWebViewBridgeClient({ wasmBridge });
@@ -41,10 +41,9 @@ export function createMt32Bridge(options = {}) {
     onSysEx: (entry, log) => sysexCbs.forEach((cb) => cb(entry, log)),
   });
   const gestures = createGestureTracker({
-    onBegin: (k) => { if (isNative) client.beginGesture?.(k); },
-    onEnd: (k) => { if (isNative) client.endGesture?.(k); },
-    windowObj: win,
-  });
+    beginGesture: (k) => { if (isNative) client.beginGesture?.(k); },
+    endGesture: (k) => { if (isNative) client.endGesture?.(k); },
+  }, { win });
 
   const applyParamLocal = (key, value) => {
     const num = Number(value);
@@ -105,9 +104,9 @@ export function createMt32Bridge(options = {}) {
     getState: () => ({ ...st.state, presetIndex: st.getPresetIndex(), presetName: st.getPresetName(), syxHex: st.getSyxHex() }),
     getParam: (k) => st.state[k],
     setParam: applyParamLocal,
-    beginGesture: (k) => gestures.begin(k),
-    endGesture: (k) => gestures.end(k),
-    endAllGestures: () => gestures.endAll(),
+    beginGesture: (k) => gestures.beginGesture(k),
+    endGesture: (k) => gestures.endGesture(k),
+    endAllGestures: () => gestures.endAllGestures(),
     setChordConfig: (cfg = {}) => {
       chordCfg.enabled = Boolean(cfg.enabled);
       chordCfg.intervals = Array.isArray(cfg.intervals) && cfg.intervals.length ? cfg.intervals.slice() : [0];

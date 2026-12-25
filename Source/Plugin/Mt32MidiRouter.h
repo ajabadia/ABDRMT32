@@ -25,7 +25,7 @@ public:
     template <std::size_t N>
     void handleControlChange(int cc, int val,
                              abd::engines::La50SoundEngine& eng,
-                             abd::synth::FlatParamStore<N>& store,
+                             abd::synth::FlatParamStore<N>* store,
                              const abd::plugin::ParamDescriptor* descs,
                              abd::engines::EngineTransportContext& transport) noexcept
     {
@@ -50,7 +50,7 @@ public:
 private:
     template <std::size_t N>
     void applyNrpn(float norm01, abd::engines::La50SoundEngine& eng,
-                   abd::synth::FlatParamStore<N>& store, const abd::plugin::ParamDescriptor* descs) noexcept
+                   abd::synth::FlatParamStore<N>* store, const abd::plugin::ParamDescriptor* descs) noexcept
     {
         if (nrpnMsb_ > 127 || nrpnLsb_ > 127) return;
         const std::size_t idx = (static_cast<std::size_t>(nrpnMsb_) << 7) | static_cast<std::size_t>(nrpnLsb_);
@@ -59,13 +59,13 @@ private:
 
     template <std::size_t N>
     static void applyIndex(std::size_t idx, float norm01, abd::engines::La50SoundEngine& eng,
-                           abd::synth::FlatParamStore<N>& store, const abd::plugin::ParamDescriptor* descs) noexcept
+                           abd::synth::FlatParamStore<N>* store, const abd::plugin::ParamDescriptor* descs) noexcept
     {
         const auto& d = descs[idx];
         float plain = d.minValue + std::clamp(norm01, 0.0f, 1.0f) * (d.maxValue - d.minValue);
         if (ABDRMT32::Registry::kParameters[idx].isDiscrete) plain = std::round(plain);
         plain = std::clamp(plain, d.minValue, d.maxValue);
-        store.setSlot(idx, plain);
+        if (store) store->setSlot(idx, plain);
         char buf[48];
         (void)eng.setParamByKey(toEngineKey(d.key, buf), plain);
     }

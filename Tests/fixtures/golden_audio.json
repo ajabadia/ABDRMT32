@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "engineId": "cm32_synth",
+  "rmsL": 0.04882034,
+  "rmsR": 0.04748322,
+  "peakL": 0.22830170,
+  "peakR": 0.22830170,
+  "dcL": 0.00002032,
+  "dcR": 0.00001966,
+  "lowBandRms": 0.02746505,
+  "midBandRms": 0.03442287,
+  "highBandRms": 0.00760752,
+  "zeroCrossRate": 0.02444444,
+  "nanInfCount": 0
+}

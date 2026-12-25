@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <locale>
 #include <sstream>
@@ -26,8 +27,8 @@ int hexVal(char c) noexcept
 std::string Abdrmt32PluginEngine::handleCustomBridgeCall(std::string_view method, std::string_view argsJson)
 {
     {
-        std::lock_guard<std::mutex> lk(engineMutex_);
-        applyPendingProgramChangeLocked();
+        std::lock_guard<std::mutex> lk(controlMutex_);
+        drainControlMidiMirrorLocked();
     }
 
     choc::value::Value args;
@@ -41,8 +42,7 @@ std::string Abdrmt32PluginEngine::handleCustomBridgeCall(std::string_view method
         return std::string("{\"ok\":") + (bootstrapWorkspaceAndMountBank() ? "true" : "false")
             + ",\"bankMounted\":" + (isBankMounted() ? "true" : "false") + "}";
     if (method == "mountBankFromFile" && parsed && args.isObject())
-        return std::string("{\"ok\":") + (mountBankFromFile(args["filePath"].getWithDefault<std::string>("")) ? "true" : "false")
-            + ",\"bankMounted\":" + (isBankMounted() ? "true" : "false") + "}";
+        return mountBankFromFile(args["filePath"].getWithDefault<std::string>("")) ? "{\"ok\":true}" : "{\"ok\":false}";
     if (method == "loadFactoryPreset" && parsed && args.isObject())
         return loadFactoryPreset(static_cast<int>(args["index"].getWithDefault<double>(0))) ? serializeStateJson() : "{\"ok\":false}";
     if ((method == "setStateJson" || method == "setEngineStateJson") && parsed && args.isObject())
@@ -76,44 +76,77 @@ std::string Abdrmt32PluginEngine::handleCustomBridgeCall(std::string_view method
             if (hi < 0 || lo < 0) return "{\"ok\":false}";
             raw[i] = static_cast<std::uint8_t>((hi << 4) | lo);
         }
-        std::lock_guard<std::mutex> lk(engineMutex_);
-        const bool ok = standaloneEngine_.engine().loadMt32Timbre246(raw.data());
-        if (ok) syncStoreFromEngine();
+        std::lock_guard<std::mutex> lk(controlMutex_);
+        drainControlMidiMirrorLocked();
+        const bool ok = controlEngine_.loadMt32Timbre246(raw.data());
+        if (ok)
+        {
+            syncStoreFromEngine();
+            publishSnapshotLocked();
+        }
         return ok ? serializeStateJson() : "{\"ok\":false}";
     }
 
+    if (method == "handleRawMidi" && parsed && args.isObject() && args["bytes"].isArray())
+    {
+        const auto& arr = args["bytes"];
+        const std::uint32_t count = arr.size();
+        if (count == 0u || count > 512u) return "{\"ok\":false}";
+        std::array<std::uint8_t, 512> buf {};
+        for (std::uint32_t i = 0; i < count; ++i)
+            buf[i] = static_cast<std::uint8_t>(arr[i].getWithDefault<int>(0) & 0xFF);
+        handleRawMidi(buf.data(), count);
+        return "{\"ok\":true}";
+    }
+    if (method == "setDiagnosticProbe" && parsed && args.isObject())
+    {
+        const bool enabled = args.hasObjectMember("enabled")
+            && (args["enabled"].isBool() ? args["enabled"].getBool() : args["enabled"].getWithDefault<int>(0) != 0);
+        probe_.setInjectionPoint(enabled ? 1 : 0);
+        probe_.setFrequencyHz(std::clamp(static_cast<float>(args["freqHz"].getWithDefault<double>(440.0)), 20.0f, 20000.0f));
+        probe_.setLevel(std::clamp(static_cast<float>(args["level"].getWithDefault<double>(0.25)), 0.0f, 1.0f));
+        probe_.setWaveform(static_cast<abd::synth::ProbeWaveform>(
+            std::clamp(static_cast<int>(args["waveform"].getWithDefault<double>(0.0)), 0, 3)));
+        return "{\"ok\":true}";
+    }
     if (method == "noteOn" && parsed && args.isObject())
     {
-        uiCmdQueue_.push({ 0, std::clamp(static_cast<float>(args["velocity"].getWithDefault<double>(0.85)), 0.0f, 1.0f),
-                           true, std::clamp(static_cast<int>(args["note"].getWithDefault<double>(60)), 0, 127) });
+        uiQueue_.push({ abd::plugin::SynthUiCommand::Type::NoteOn,
+                        std::clamp(static_cast<int>(args["note"].getWithDefault<double>(60)), 0, 127),
+                        std::clamp(static_cast<float>(args["velocity"].getWithDefault<double>(0.85)), 0.0f, 1.0f),
+                        0.0f });
         return "{\"ok\":true}";
     }
     if (method == "noteOff" && parsed && args.isObject())
     {
-        uiCmdQueue_.push({ 1, 0.0f, false, std::clamp(static_cast<int>(args["note"].getWithDefault<double>(60)), 0, 127) });
+        uiQueue_.push({ abd::plugin::SynthUiCommand::Type::NoteOff,
+                        std::clamp(static_cast<int>(args["note"].getWithDefault<double>(60)), 0, 127),
+                        0.0f, 0.0f });
         return "{\"ok\":true}";
     }
-    if (method == "allNotesOff") { uiCmdQueue_.push({ 2, 0.0f, false, 0 }); return "{\"ok\":true}"; }
+    if (method == "allNotesOff") { uiQueue_.push({ abd::plugin::SynthUiCommand::Type::AllNotesOff, 0, 0.0f, 0.0f }); return "{\"ok\":true}"; }
     if (method == "setPitchBend" && parsed && args.isObject())
     {
         const float semis = static_cast<float>(args["value"].getWithDefault<double>(0.0))
-            * static_cast<float>(std::max<std::uint8_t>(1u, standaloneEngine_.engine().patch().bendRange));
-        uiCmdQueue_.push({ 3, std::clamp(semis, -24.0f, 24.0f), false, 0 });
+            * bendRangeAtomic_.load(std::memory_order_relaxed);
+        uiQueue_.push({ abd::plugin::SynthUiCommand::Type::PitchBend, 0, std::clamp(semis, -24.0f, 24.0f), 0.0f });
         return "{\"ok\":true}";
     }
     if (method == "setModWheel" && parsed && args.isObject())
     {
-        uiCmdQueue_.push({ 4, std::clamp(static_cast<float>(args["value"].getWithDefault<double>(0.0)), 0.0f, 1.0f), false, 0 });
+        uiQueue_.push({ abd::plugin::SynthUiCommand::Type::ModWheel, 0,
+                        std::clamp(static_cast<float>(args["value"].getWithDefault<double>(0.0)), 0.0f, 1.0f), 0.0f });
         return "{\"ok\":true}";
     }
     if (method == "setSustainPedal" && parsed && args.isObject())
     {
-        uiCmdQueue_.push({ 5, 0.0f, args["down"].getWithDefault<bool>(false), 0 });
+        uiQueue_.push({ abd::plugin::SynthUiCommand::Type::Sustain, args["down"].getWithDefault<bool>(false) ? 1 : 0, 0.0f, 0.0f });
         return "{\"ok\":true}";
     }
     if (method == "setAftertouch" && parsed && args.isObject())
     {
-        uiCmdQueue_.push({ 6, std::clamp(static_cast<float>(args["value"].getWithDefault<double>(0.0)), 0.0f, 1.0f), false, 0 });
+        uiQueue_.push({ abd::plugin::SynthUiCommand::Type::Aftertouch, 0,
+                        std::clamp(static_cast<float>(args["value"].getWithDefault<double>(0.0)), 0.0f, 1.0f), 0.0f });
         return "{\"ok\":true}";
     }
     if (method == "getBankStatus")
@@ -142,13 +175,22 @@ std::string Abdrmt32PluginEngine::handleCustomBridgeCall(std::string_view method
 
 std::string Abdrmt32PluginEngine::getTelemetryJson() const
 {
+    std::array<float, kScopeSize> scope {};
+    for (std::size_t i = 0; i < kScopeSize; ++i)
+    {
+        const float s = scopeRing_[i].load(std::memory_order_relaxed);
+        scope[i] = std::isfinite(s) ? s : 0.0f;
+    }
     std::ostringstream os; os.imbue(std::locale::classic());
     os << "{\"peakL\":" << peakL_.load(std::memory_order_relaxed)
        << ",\"peakR\":" << peakR_.load(std::memory_order_relaxed)
        << ",\"activeVoices\":" << activeVoices_.load(std::memory_order_relaxed)
        << ",\"presetIndex\":" << currentPresetIndex_.load(std::memory_order_relaxed)
        << ",\"bankMounted\":" << (isBankMounted() ? "true" : "false")
-       << ",\"waveCount\":" << mountedWaveCount_.load(std::memory_order_relaxed) << "}";
+       << ",\"waveCount\":" << mountedWaveCount_.load(std::memory_order_relaxed)
+       << ",\"scope\":[";
+    for (std::size_t i = 0; i < kScopeSize; ++i) { if (i > 0) os << ','; os << scope[i]; }
+    os << "]}";
     return os.str();
 }
 

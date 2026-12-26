@@ -4,5 +4,5 @@
   "wasmFile": "WebUI/src/wasm/abdrmt32_dsp.wasm",
   "wasmSha256": "b70379f42a3a0e7b0c52f3144ee1d9ebf28cdbd9ae5ebda53be135381bf1bfc2",
   "dspSourcesSha256": "565ec6a479ca4c268b0dcec0b472ebfc1ee3552cb7399639a2163158e5d32062",
-  "sharedCommit": "eec85a43"
+  "sharedCommit": "9b622e11"
 }
